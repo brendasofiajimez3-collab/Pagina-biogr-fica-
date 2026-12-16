@@ -1,0 +1,166 @@
+
+/*
+  UNIDADES USADAS
+  Absolutas: px, cm, mm, Q, in, pt, pc
+  Relativas: %, em, rem, ex, ch, lh, rlh, vw, vh, vmin, vmax
+*/
+
+:root {
+    --primario: #ffd6ea;
+    --secundario: #ffaaef;
+    --fondo: #fff0f7;
+    --texto: #b36d95;
+    --blanco: #ffffff;                              /* No tocar */
+}
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;                                /* %: tamaño del navegador */
+    line-height: 1.6;
+    background-color: var(--fondo);
+    color: #5a1a36;
+}
+
+/* Centra toda la página */
+body {
+    font-family: "EB Garamond", serif;
+    font-size: 1.125rem;                            /* rem: respecto al html */
+    max-width: 90ch;                                /* ch: ancho del número 0 */
+    min-height: 100vh;                              /* vh: alto de ventana */
+    margin: 0 auto;
+    padding: 4vmin 3vw 5vmax;                       /* vmin: lado menor, vw: ancho, vmax: lado mayor */
+    text-align: center;
+}
+
+h1 {
+    font-size: 30pt;                                /* pt: punto */
+    margin-bottom: 0.5cm;                           /* cm: centímetro */
+}
+
+h2 {
+    font-size: 1.8rem;                              /* rem: respecth2:hover { animation: menear 0.5s ease; }
+@keyframes menear { 25% { rotate: -2deg; } 75% { rotate: 2deg; } }o al html */
+    margin: 1rlh 0;                                 /* rlh: altura de línea del html */
+    text-decoration: underline var(--secundario);
+    text-underline-offset: 1ex;                     /* ex: altura de la letra x */
+
+}
+p {
+    width: 100%;                                    /* %: respecto al padre */
+    margin-bottom: 1lh;                             /* lh: altura de línea del párrafo */
+    padding: 1pc 2pc;                               /* pc: pica (12pt) */
+    background-color: var(--blanco);
+    border-radius: 4mm;                             /* mm: milímetro */
+    box-shadow: 0 4Q 20px var(--primario);          /* Q: cuarto de milímetro, px: píxel */
+}
+
+/* Menú en una sola fila */
+ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5em;                                     /* em: respecto a la letra */
+    padding: 1em;                                   /* em: respecto a la letra */
+    list-style: none;
+    background-color: var(--primario);
+    border-radius: 0.125in;                         /* in: pulgada */
+}
+a {
+    display: inline-block;
+    color: #5a1a36;
+    text-decoration: none;
+    padding: 0.2em 1em;                             /* em: respecto a la letra */
+    border-radius: 2em;                             /* em: respecto a la letra */
+    transition: 0.3s;
+}
+
+a:hover {
+    background-color: var(--blanco);
+}
+
+img {
+  
+    max-width: 100%;                                /* %: respecto al padre */
+    height: auto;
+    margin: 1rem auto;                              /* rem: respecto al html */
+    border-radius: 4mm;                             /* mm: milímetro */
+}
+
+/*css.1 Las letras tiemblan*/
+
+h2:hover { 
+    animation: menear 0.5s ease; }
+    @keyframes menear { 25% { rotate: -2deg; } 75% { rotate: 2deg; } } 
+    
+ /*ccs.2 decoración en los botones*/
+
+.nav-link
+ a:hover::after { content: " ♡ "; }  
+
+/*css.3 Hacer imagenes redondas*/
+
+img[src="pages/img my melody.jpg"] { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; }
+img[src="pages/img3.png"] { border-radius:  60% 40% 55% 45% / 50% 55% 45% 50%; }            
+img[src="pages/yo.jpg"] { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; }
+img[src="pages/flecha inicio.jpg"] { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; }
+img[src="pages/img familia.jpg"] { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; }
+img[src="pages/mami.jpg"] { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; }
+img[src="pages/familia2.jpg"] { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; }
+
+ 
+/*css.4 Puntero de corazón*/
+
+body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='24' font-size='24'%3E💗%3C/text%3E%3C/svg%3E") 16 16, auto; }
+
+/* css.5 Título con degradado */
+h1 {
+    background: linear-gradient(90deg, #b50051, #ffd4ec, #ff0099);
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+}
+
+/*css.6 La foto se endereza y crece al pasar el mouse */
+
+img:hover { rotate: 0deg; scale: 1.1; }
+
+
+/* css.7 Barra de progreso rosa al bajar */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0.5rem;
+    background-color: #ff009d;
+    transform-origin: left;
+    animation: avance linear;
+    animation-timeline: scroll();
+    z-index: 20;
+}
+@keyframes avance { from { transform: scaleX(0); } }
+
+/* css.8 Latido de corazón en el pie de página */
+
+footer::after { content: " 🩷"; display: inline-block; animation: latido 1s infinite; }
+@keyframes latido { 50% { scale: 1.4; } }
+
+/* css.9 Tarjeta con borde decorado */
+.contenedor {
+    outline: none;
+    border: 0.5rem solid transparent;
+    border-image: linear-gradient(45deg, #ff9ec4, #ffa0d4, #ffd6e4, #ff259d) 1; }
+
+/*css.10 Subrayar lineas de parrafo*/
+
+h2 + p {
+  text-decoration: underline;
+  text-decoration-color: #ff9de8; /* Color de la línea */
+  text-decoration-thickness: 2px;  /* Grosor de la línea */
+}
